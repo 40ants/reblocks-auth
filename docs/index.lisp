@@ -126,7 +126,11 @@ Login processor does two things:
   and stores current user in the session.
 - after this, any code can retrieve current user by a call to REBLOCKS-AUTH/MODELS:GET-CURRENT-USER.
 
-Logout processor renders a \"logout\" button and when user clicks on it, removes user from the current session.
+The logout processor expires the session.
+
+When the Reblocks server has a persistent session store, Reblocks Auth
+saves the user's ID and uses Mito to load the user. Sign-in survives
+server restarts. GitHub OAuth tokens and scopes stay in process memory.
 ")
 
 

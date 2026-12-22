@@ -15,6 +15,15 @@
                               "HMAC-SHA256"
                               "reCAPTCHA"
                               "HTTP"))
+  (0.17.0
+   "
+Added
+=====
+
+With a persistent Reblocks session store configured, users stay signed in
+across server restarts. Reblocks Auth stores the user ID and resolves it
+through Mito. Login renews the session ID and logout expires the session.
+")
   (0.16.0 2026-03-21
           "
 Backward incompatible changes

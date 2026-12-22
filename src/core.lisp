@@ -113,6 +113,15 @@
                        (apply 'reblocks-auth/auth:authenticate
                               (keywordify service)
                               params)
+                     (let ((github-token (when (string-equal service "github")
+                                           (reblocks/session:get-value :github-token)))
+                           (github-scopes (when (string-equal service "github")
+                                            (reblocks/session:get-value :github-scopes))))
+                       (reblocks/session:reset-local)
+                       (reblocks/session:renew-id)
+                       (when github-token
+                         (setf (reblocks/session:get-value :github-token) github-token
+                               (reblocks/session:get-value :github-scopes) github-scopes)))
                      (log:debug "User logged in" user)
 
                      ;; Если логин удался, то надо вернуть пользователя на главную страницу
@@ -159,6 +168,7 @@
     (let ((retpath (or (get-parameter "retpath")
                        "/")))
       (reblocks/session:reset)
+      (reblocks/session:expire)
       (redirect retpath))))
 
 
