@@ -187,10 +187,19 @@
     (values user)))
 
 
+(defparameter *persistent-user-key* "reblocks-auth.user-id")
+
 (defun get-current-user ()
-  "Returns current user or NIL."
-  (reblocks/session:get-value
-   :user))
+  "Return the current user or NIL. Persistent sessions resolve the user by ID."
+  (if (reblocks/session:persistent-session-p)
+      (let ((id (reblocks/session:persistent-value *persistent-user-key*)))
+        (when id
+          (let ((user (mito:find-dao *user-class* :id id)))
+            (if user
+                (setf (reblocks/session:get-value :user) user)
+                (reblocks/session:reset))
+            user)))
+      (reblocks/session:get-value :user)))
 
 
 (defun user-social-profiles (user)
@@ -201,8 +210,16 @@
 
 
 (defun (setf get-current-user) (user)
-  (setf (reblocks/session:get-value
-         :user)
+  (when (reblocks/session:persistent-session-p)
+    (cond
+      (user
+       (let ((id (mito:object-id user)))
+         (unless id
+           (error "Cannot persist a login for a user without an ID: ~S" user))
+         (setf (reblocks/session:persistent-value *persistent-user-key*) id)))
+      (t
+       (reblocks/session:delete-persistent-value *persistent-user-key*))))
+  (setf (reblocks/session:get-value :user)
         user))
 
 
