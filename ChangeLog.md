@@ -2,6 +2,18 @@
 
 # ChangeLog
 
+<a id="x-28REBLOCKS-AUTH-DOCS-2FCHANGELOG-3A-3A-7C0-2E17-2E0-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
+
+## 0.17.0
+
+<a id="added"></a>
+
+### Added
+
+With a persistent Reblocks session store configured, users stay signed in
+across server restarts. Reblocks Auth stores the user `ID` and resolves it
+through Mito. Login renews the session `ID` and logout expires the session.
+
 <a id="x-28REBLOCKS-AUTH-DOCS-2FCHANGELOG-3A-3A-7C0-2E16-2E0-7C-2040ANTS-DOC-2FLOCATIVES-3ASECTION-29"></a>
 
 ## 0.16.0 (2026-03-21)
