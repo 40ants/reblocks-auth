@@ -6,6 +6,7 @@
 
 
 (defchangelog (:ignore-words ("SLY"
+                              "ID"
                               "ASDF"
                               "REPL"
                               "URL"
